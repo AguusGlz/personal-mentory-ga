@@ -1,0 +1,456 @@
+.services-pricing {
+  background: linear-gradient(135deg, #f8fbff 0%, #e8f4f8 100%);
+  position: relative;
+}
+
+.services-pricing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(91, 155, 213, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(46, 90, 135, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  position: relative;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  background: white;
+  overflow: hidden;
+}
+
+.service-card.popular {
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+  box-shadow: 0 20px 60px rgba(91, 155, 213, 0.2);
+}
+
+.service-card.premium {
+  border-color: #FFD700;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 215, 0, 0.02));
+}
+
+.service-card.success {
+  border-color: var(--success-color);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.02));
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 70px rgba(46, 90, 135, 0.15);
+}
+
+.service-card.popular:hover {
+  transform: scale(1.05) translateY(-8px);
+}
+
+.service-badge {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0 1rem 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+}
+
+.service-card.premium .service-badge {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+.service-header {
+  padding: 2rem 2rem 1rem;
+}
+
+.service-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: white;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 25px rgba(46, 90, 135, 0.3);
+}
+
+.service-card.premium .service-icon {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+.service-card.success .service-icon {
+  background: linear-gradient(135deg, var(--success-color), #059669);
+}
+
+.service-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.service-price {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.original-price {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.current-price {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.service-card.premium .current-price {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.service-card.success .current-price {
+  color: var(--success-color);
+}
+
+.price-duration {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.service-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.service-features {
+  padding: 1rem 2rem;
+}
+
+.service-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.service-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.check-icon {
+  color: var(--success-color);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.service-cta {
+  padding: 1rem 2rem 2rem;
+}
+
+.btn-large {
+  width: 100%;
+  justify-content: center;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.services-info {
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.info-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  text-align: left;
+  box-shadow: 0 8px 25px rgba(46, 90, 135, 0.1);
+}
+
+.info-icon {
+  font-size: 3rem;
+  color: #25D366;
+  flex-shrink: 0;
+}
+
+.info-card h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.info-card p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.faq-section {
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.faq-section h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.faq-item {
+  text-align: left;
+  padding: 1.5rem;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(46, 90, 135, 0.15);
+}
+
+.faq-item h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.faq-item p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.services-guarantee {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.guarantee-card {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+  padding: 3rem 2rem;
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.guarantee-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.guarantee-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.guarantee-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.guarantee-card p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.guarantee-points {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.point svg {
+  color: var(--light-blue);
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .service-card.popular {
+    transform: none;
+  }
+  
+  .service-card.popular:hover {
+    transform: translateY(-8px);
+  }
+  
+  .service-header {
+    padding: 1.5rem 1.5rem 1rem;
+  }
+  
+  .service-features {
+    padding: 1rem 1.5rem;
+  }
+  
+  .service-cta {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+  
+  .info-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .info-icon {
+    font-size: 2.5rem;
+  }
+  
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .guarantee-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .guarantee-card h3 {
+    font-size: 1.75rem;
+  }
+  
+  .guarantee-points {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-header {
+    padding: 1.25rem 1.25rem 0.75rem;
+  }
+  
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .service-name {
+    font-size: 1.25rem;
+  }
+  
+  .current-price {
+    font-size: 2.25rem;
+  }
+  
+  .service-features {
+    padding: 0.75rem 1.25rem;
+  }
+  
+  .service-cta {
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+  
+  .info-card {
+    padding: 1.5rem;
+  }
+  
+  .faq-item {
+    padding: 1.25rem;
+  }
+  
+  .guarantee-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .guarantee-card h3 {
+    font-size: 1.5rem;
+  }
+  
+  .guarantee-card p {
+    font-size: 1rem;
+  }
+}

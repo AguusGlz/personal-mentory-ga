@@ -1,0 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #005954;
+  --secondary-color: #338b85;
+  --accent-color: #5dc1b9;
+  --light-accent: #9ce0db;
+  --lightest-accent: #d5ffff;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --background: #ffffff;
+  --surface: #f9fafb;
+  --border: #e5e7eb;
+  --shadow: 0 4px 6px -1px rgba(0, 89, 84, 0.1);
+  --success-color: #10B981;
+  --warning-color: #F59E0B;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--background);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(249, 250, 251, 0.95));
+  color: var(--primary-color);
+  border: 1px solid rgba(0, 89, 84, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 89, 84, 0.1);
+}
+
+.btn-secondary:hover {
+  background: var(--light-accent);
+  color: var(--primary-color);
+  border-color: var(--light-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 89, 84, 0.15);
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+  border: 1px solid var(--border);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 89, 84, 0.15);
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.highlight {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 2rem 0;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .grid {
+    gap: 1.5rem;
+  }
+  
+  .btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  
+  .btn-large {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+/* Personalización global de Cal.com - Forzar paleta verde */
+.bg-brand-default,
+.bg-brand,
+.bg-brand-500,
+.bg-brand-600,
+.bg-brand-700 {
+  background-color: #005954 !important;
+}
+
+.text-brand-default,
+.text-brand,
+.text-brand-500,
+.text-brand-600 {
+  color: #005954 !important;
+}
+
+.border-brand-default,
+.border-brand,
+.border-brand-500 {
+  border-color: #005954 !important;
+}
+
+/* Sobrescribir variables CSS de Cal.com */
+:root {
+  --cal-brand: #005954 !important;
+  --cal-brand-emphasis: #338b85 !important;
+  --cal-brand-subtle: #5dc1b9 !important;
+  --cal-brand-50: #d5ffff !important;
+  --cal-brand-100: #9ce0db !important;
+  --cal-brand-200: #5dc1b9 !important;
+  --cal-brand-300: #338b85 !important;
+  --cal-brand-400: #338b85 !important;
+  --cal-brand-500: #005954 !important;
+  --cal-brand-600: #005954 !important;
+  --cal-brand-700: #005954 !important;
+  --cal-brand-800: #005954 !important;
+  --cal-brand-900: #005954 !important;
+}
+
+/* Estilos específicos para Cal.com en iframe */
+iframe[src*="cal.com"] {
+  --cal-brand: #005954 !important;
+  --cal-brand-emphasis: #338b85 !important;
+  --cal-brand-subtle: #5dc1b9 !important;
+}
+
+/* Estilos adicionales para Cal.com con selectores más específicos */
+[data-cal-namespace] .bg-brand-default,
+[data-cal-namespace] .bg-brand,
+[data-cal-namespace] .bg-brand-500,
+[data-cal-namespace] .bg-brand-600 {
+  background-color: #005954 !important;
+}
+
+[data-cal-namespace] .text-brand-default,
+[data-cal-namespace] .text-brand,
+[data-cal-namespace] .text-brand-500 {
+  color: #005954 !important;
+}
+
+[data-cal-namespace] .border-brand-default,
+[data-cal-namespace] .border-brand {
+  border-color: #005954 !important;
+}
+
+/* Botones y elementos interactivos de Cal.com */
+[data-cal-namespace] button[data-testid="incrementMonth"],
+[data-cal-namespace] button[data-testid="decrementMonth"],
+[data-cal-namespace] .bg-brand-500,
+[data-cal-namespace] button.bg-brand-default {
+  background-color: #005954 !important;
+}
+
+[data-cal-namespace] .hover\\:bg-brand-400:hover,
+[data-cal-namespace] button:hover {
+  background-color: #338b85 !important;
+}
+
+/* Selectores más agresivos para Cal.com */
+* [class*="bg-brand"] {
+  background-color: #005954 !important;
+}
+
+* [class*="text-brand"] {
+  color: #005954 !important;
+}
+
+* [class*="border-brand"] {
+  border-color: #005954 !important;
+}
+
+/* Estilos específicos para los días del calendario */
+.grid.grid-cols-7.grid-rows-6 button,
+.grid.grid-cols-7 button,
+div[class*="grid-cols-7"] button {
+  --cal-brand: #005954 !important;
+}
+
+div[class*="grid-cols-7"] button.bg-brand-default,
+div[class*="grid-cols-7"] button[class*="bg-brand"] {
+  background-color: #005954 !important;
+  color: white !important;
+}
+
+div[class*="grid-cols-7"] button.bg-brand-default:hover,
+div[class*="grid-cols-7"] button[class*="bg-brand"]:hover {
+  background-color: #338b85 !important;
+}
+
+/* Selector específico para los cuadritos de días */
+.relative.grid.grid-cols-7.grid-rows-6 > div > button,
+.relative.grid.grid-cols-7 > div > button {
+  --cal-brand: #005954 !important;
+}
+
+.relative.grid.grid-cols-7.grid-rows-6 > div > button.bg-brand-default,
+.relative.grid.grid-cols-7 > div > button[class*="bg-brand"] {
+  background-color: #005954 !important;
+  color: white !important;
+}
+
+/* Forzar el color verde en todos los botones del calendario */
+button.bg-brand-default {
+  background-color: #005954 !important;
+  --cal-brand: #005954 !important;
+}
+
+button[class*="bg-brand"] {
+  background-color: #005954 !important;
+  --cal-brand: #005954 !important;
+}
